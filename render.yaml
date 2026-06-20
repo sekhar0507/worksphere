@@ -1,0 +1,21 @@
+# Render Deployment Blueprint
+# Deploy backend: connect this repo to Render, set root directory to 'backend'
+services:
+  - type: web
+    name: worksphere-api
+    runtime: node
+    region: oregon
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false  # Set manually in Render dashboard
+      - key: JWT_SECRET
+        sync: false  # Set manually in Render dashboard
+      - key: JWT_EXPIRE
+        value: 7d
+      - key: CLIENT_URL
+        sync: false  # Set to your Vercel frontend URL after deploying
